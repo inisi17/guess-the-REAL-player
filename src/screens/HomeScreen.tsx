@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, Image, Dimensions } from 'react-native';
-import { StackScreenProps } from '../../App';
 
 import SwitchSelection from '../components/SwitchSelection';
 import Button, { ButtonType } from '../components/Button';
 import { getItem } from '../utils/AsyncStorage';
 import { LS_PLAYERS_DATA } from '../utils/constants';
 import { useGameStorageHook } from '../hooks/useGameStorageHook';
+import { StackScreenProps } from 'GameRoot';
 
 export interface HomeScreenProps {
   navigation: StackScreenProps<'home'>;

@@ -10,8 +10,8 @@ import { useGameStorageHook } from '../hooks/useGameStorageHook';
 import { useGameEventsHook } from '../hooks/useGameEventsHook';
 import Header from '../components/Header';
 
-import { StackScreenProps } from '../../App';
 import { PlayersDataType } from '../types/types';
+import { StackScreenProps } from 'GameRoot';
 
 export interface GameContainerProps {
   navigation: StackScreenProps<'gameContainer'>;

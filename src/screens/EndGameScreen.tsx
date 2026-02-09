@@ -1,20 +1,19 @@
 import React from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { View, Text, StyleSheet, Dimensions, Image } from 'react-native';
 import Button, { ButtonType } from '../components/Button';
-import { StackParamList, StackScreenProps } from '../../App';
 import { useGameStorageHook } from '../hooks/useGameStorageHook';
 import { RouteProp } from '@react-navigation/native';
+import { GameStackParamList, StackScreenProps } from 'GameRoot';
 
 export interface EndGameScreenProps {
   navigation: StackScreenProps<'endGame'>;
-  route: RouteProp<StackParamList, 'endGame'>;
+  route: RouteProp<GameStackParamList, 'endGame'>;
 }
 
 const { width, height } = Dimensions.get('window');
 
 const EndGameScreen = ({ route, navigation }: EndGameScreenProps) => {
-  const { isSuccessScreen } = route.params;
+  const { isSuccessScreen } = route.params ?? {};
 
   const { removeDataFromLS, getDataToStartGame } = useGameStorageHook();
 
@@ -45,19 +44,18 @@ const EndGameScreen = ({ route, navigation }: EndGameScreenProps) => {
   ];
 
   const renderContent = () => {
-    const textColor = { color: isSuccessScreen ? '#16a34a' : '#dc2626' };
-
     return (
       <View style={styles.container}>
-        <Icon
-          name={isSuccessScreen ? 'trophy' : 'trophy-broken'}
-          size={200}
-          color={isSuccessScreen ? '#16a34a' : '#dc2626'}
-        />
-        <Text style={[styles.text, textColor]}>
+        <Image style={styles.image} source={require('../assets/ball.png')} />
+        <Text style={[styles.text]}>
           {isSuccessScreen
-            ? 'Congratulations, you won the game!'
+            ? 'Great job, you guessed the REAL player!'
             : 'Incorrect answer, Game Over!'}
+        </Text>
+        <Text style={styles.desc}>
+          {isSuccessScreen
+            ? 'Ready for another one?'
+            : 'Better luck next time! Try again to guess the real player.'}
         </Text>
 
         <View style={styles.buttonContainer}>
@@ -88,11 +86,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#18181b',
   },
+  image: { width: 150, height: 150, resizeMode: 'contain' },
   text: {
-    fontSize: 34,
+    fontSize: 22,
     paddingTop: 20,
-    color: '#16a34a',
-    fontWeight: 'bold',
+    color: 'white',
+    fontWeight: '400',
+    textAlign: 'center',
+    paddingHorizontal: 20,
+  },
+  desc: {
+    fontSize: 20,
+    paddingTop: 10,
+    color: 'white',
+    fontWeight: '400',
     textAlign: 'center',
     paddingHorizontal: 20,
   },
