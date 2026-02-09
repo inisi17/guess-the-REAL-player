@@ -44,12 +44,12 @@ const Header = ({ toggleModal, setModalType, numberOfRounds }: HeaderProps) => {
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
     opacity: opacity.value,
-    color: '#dfbf6c',
+    // color: '#E10600',
   }));
 
   const renderText = () => {
     if (numberOfRounds < 1) {
-      return 'No More Questions Left, Guess Now';
+      return 'No Questions Left, Guess Now';
     }
     return `Questions Left: ${numberOfRounds}`;
   };

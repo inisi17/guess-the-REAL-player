@@ -34,13 +34,11 @@ const GuessContent = ({ guessList, validateGuess }: GuessContentProps) => {
 
 const styles = StyleSheet.create({
   container: {
+    paddingBottom: 16,
     flexDirection: 'column',
     justifyContent: 'center',
   },
-  icon: {
-    height: 200,
-    width: width / 3 - 20,
-  },
+  icon: { width: (width - 52) / 3, height: 170, marginTop: 16 },
 });
 
 export default GuessContent;

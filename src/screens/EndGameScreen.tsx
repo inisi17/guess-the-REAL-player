@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import Button from '../components/Button';
+import Button, { ButtonType } from '../components/Button';
 import { StackParamList, StackScreenProps } from '../../App';
 import { useGameStorageHook } from '../hooks/useGameStorageHook';
 import { RouteProp } from '@react-navigation/native';
@@ -38,8 +38,9 @@ const EndGameScreen = ({ route, navigation }: EndGameScreenProps) => {
     },
     {
       icon: 'logout',
+      type: 'ternitary',
       onPress: handleExit,
-      label: 'Exit to menu',
+      label: 'Exit',
     },
   ];
 
@@ -63,6 +64,7 @@ const EndGameScreen = ({ route, navigation }: EndGameScreenProps) => {
           {buttons.map((button, index) => (
             <View key={index}>
               <Button
+                type={button.type as ButtonType}
                 buttonWidth={350}
                 icon={button.icon}
                 label={button.label}

@@ -50,8 +50,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     flexDirection: 'row',
-    borderColor: '#dfbf6c',
-    backgroundColor: '#dfbf6c',
+    borderColor: 'grey',
+    backgroundColor: 'grey',
     justifyContent: 'center',
   },
   options: {
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#dfbf6c',
+    // backgroundColor: '#E10600',
   },
   text: {
     color: 'white',

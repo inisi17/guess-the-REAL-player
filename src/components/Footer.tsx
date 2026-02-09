@@ -2,9 +2,8 @@ import React from 'react';
 
 import { BlurView } from '@react-native-community/blur';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { FooterSteps, ModalTypes } from '../types/types';
-import Button from './Button';
+import Button, { ButtonType } from './Button';
 import {
   Easing,
   withTiming,
@@ -36,6 +35,7 @@ const Footer = ({
   const buttons = [
     {
       name: 'guess',
+      type: 'primary' as ButtonType,
       icon: 'trophy-outline',
       label: 'Guess Player',
       onPress: () => {
@@ -46,6 +46,7 @@ const Footer = ({
     },
     {
       name: 'question',
+      type: 'secondary' as ButtonType,
       icon: 'head-question-outline',
       label: 'Make a Question',
       onPress: () => {
@@ -95,6 +96,7 @@ const Footer = ({
         return (
           <View key={index}>
             <Button
+              type={button.type}
               icon={button.icon}
               label={button.label}
               onPress={button.onPress}
@@ -122,7 +124,6 @@ const Footer = ({
           </View>
           <TouchableOpacity activeOpacity={0.8} onPress={handleEndRoundPress}>
             <View style={[styles.btn, styles.endRoundBtn]}>
-              <Icon name={'arrow-left-bottom'} size={20} color={'black'} />
               <Text style={styles.text}>End Round</Text>
             </View>
           </TouchableOpacity>
@@ -148,11 +149,9 @@ const styles = StyleSheet.create({
   btn: {
     height: 50,
     width: 150,
-    borderWidth: 1,
     borderRadius: 8,
     alignItems: 'center',
     flexDirection: 'row',
-    borderColor: '#f0f9ff',
     justifyContent: 'center',
     backgroundColor: '#3f3f46',
   },
@@ -181,12 +180,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   endRoundBtn: {
-    borderColor: 'black',
-    backgroundColor: '#dfbf6c',
+    backgroundColor: '#E10600',
   },
-  text: { paddingLeft: 10 },
+  text: { color: 'white' },
   qAText: { color: '#f0f9ff' },
-  boldText: { fontWeight: 'bold', color: '#dfbf6c' },
+  boldText: { fontWeight: '400', color: 'white' },
   bluredPosition: { ...StyleSheet.absoluteFillObject },
   modalContainer: { justifyContent: 'center', alignItems: 'center' },
 });

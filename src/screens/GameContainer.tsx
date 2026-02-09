@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#18181b',
   },
   container: {
-    paddingBottom: 60,
+    paddingBottom: 80,
     flexDirection: 'column',
   },
   modalContainer: { justifyContent: 'center', alignItems: 'center' },

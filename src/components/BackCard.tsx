@@ -20,7 +20,7 @@ const BackCard = ({ rotate }: { rotate: SharedValue<number> }) => {
 };
 
 const styles = StyleSheet.create({
-  icon: { width: width / 3, height: 200 },
+  icon: { width: (width - 32) / 3, height: 170, marginTop: 16 },
 });
 
 export default BackCard;
