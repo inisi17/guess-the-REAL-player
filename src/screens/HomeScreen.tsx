@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Image } from 'react-native';
-import { StackScreenProps } from '../../App';
+import { View, Text, StyleSheet, Image, Dimensions } from 'react-native';
 
 import SwitchSelection from '../components/SwitchSelection';
-import Button from '../components/Button';
+import Button, { ButtonType } from '../components/Button';
 import { getItem } from '../utils/AsyncStorage';
 import { LS_PLAYERS_DATA } from '../utils/constants';
 import { useGameStorageHook } from '../hooks/useGameStorageHook';
+import { StackScreenProps } from 'GameRoot';
 
 export interface HomeScreenProps {
   navigation: StackScreenProps<'home'>;
@@ -45,12 +45,14 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const buttons = [
     {
       name: 'restart',
+      type: 'primary',
       label: 'Start Game',
       onPress: startGame,
     },
 
     {
       name: 'resume',
+      type: 'ternitary',
       label: 'Resume Last Game',
       onPress: resumeGame,
     },
@@ -62,12 +64,14 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
     { label: '7', value: 7 },
   ];
 
+  const { width } = Dimensions.get('window');
+
   return (
     <View style={styles.container}>
       <Image
         resizeMode="contain"
         style={styles.img}
-        source={Image.resolveAssetSource(require('../assets/gameLogo.png'))}
+        source={Image.resolveAssetSource(require('../assets/fshflogo.png'))}
       />
 
       <View style={styles.selectionContainer}>
@@ -88,9 +92,10 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
           return (
             <View key={index}>
               <Button
-                buttonWidth={300}
                 label={button.label}
+                buttonWidth={width - 32}
                 onPress={button.onPress}
+                type={button.type as ButtonType}
                 buttonStyles={styles.marginVertical}
               />
             </View>
@@ -110,8 +115,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#18181b',
   },
   img: {
-    width: 200,
-    height: 200,
+    width: 250,
+    height: 250,
     marginBottom: 100,
   },
   marginVertical: { marginVertical: 10 },
@@ -123,7 +128,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   btnContainer: { position: 'absolute', bottom: 40 },
-  selectText: { color: '#dfbf6c', fontSize: 22, width: 300 },
+  selectText: { color: 'white', fontSize: 22, width: 300 },
 });
 
 export default HomeScreen;

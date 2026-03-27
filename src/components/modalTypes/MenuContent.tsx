@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import Button from './../Button';
+import Button, { ButtonType } from './../Button';
 
 interface MenuContentProps {
   onClose: () => void;
@@ -17,18 +17,21 @@ const MenuContent = ({
     {
       name: 'restart',
       icon: 'refresh',
+      type: 'ternitary',
       label: 'Restart Game',
       onPress: handleRestart,
     },
     {
       name: 'leave',
       icon: 'logout',
+      type: 'ternitary',
       label: 'Leave Game',
       onPress: navigateBack,
     },
     {
       icon: 'reply',
       name: 'Resume',
+      type: 'ternitary',
       label: 'Resume Game',
       onPress: onClose,
     },
@@ -39,6 +42,7 @@ const MenuContent = ({
       {buttons.map((button, index) => (
         <View key={index}>
           <Button
+            type={button.type as ButtonType}
             buttonWidth={250}
             icon={button.icon}
             label={button.label}

@@ -33,6 +33,7 @@ const QuestionsContent = ({
               return (
                 <View key={i}>
                   <Button
+                    type="ternitary"
                     label={el.label}
                     buttonWidth={buttonWidth}
                     disabled={numberOfRounds < 1}
